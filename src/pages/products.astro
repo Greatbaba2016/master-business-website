@@ -1,7 +1,47 @@
 ---
-const businessName = "Your Business Name";
-const pageTitle = "Products & Services";
-const description = "Explore our products, services and practical solutions.";
+const businessName = "Your Finance Brand";
+const countryName = "Your Country";
+const pageTitle = "Financial Resources";
+const description = `Explore financial education, banking information, investment resources and practical financial guides for ${countryName}.`;
+
+const resources = [
+  {
+    number: "01",
+    title: "Personal Finance Guides",
+    category: "MONEY MANAGEMENT",
+    text: "Explore budgeting, saving, spending and financial planning resources designed to improve everyday money management."
+  },
+  {
+    number: "02",
+    title: "Banking Resources",
+    category: "BANKING & PAYMENTS",
+    text: "Understand banking products, account options, payment services and the financial institutions serving your market."
+  },
+  {
+    number: "03",
+    title: "Investment Education",
+    category: "INVESTMENT KNOWLEDGE",
+    text: "Learn about investment principles, asset classes, diversification, market risks and long-term financial strategies."
+  },
+  {
+    number: "04",
+    title: "Business Finance",
+    category: "BUSINESS & ECONOMY",
+    text: "Explore business financing, financial management, entrepreneurship and economic developments."
+  },
+  {
+    number: "05",
+    title: "Loans & Credit Information",
+    category: "CREDIT & LENDING",
+    text: "Understand lending products, borrowing costs, credit management and responsible borrowing practices."
+  },
+  {
+    number: "06",
+    title: "Insurance & Protection",
+    category: "FINANCIAL SECURITY",
+    text: "Discover educational information about insurance, financial protection and risk management."
+  }
+];
 ---
 
 <!DOCTYPE html>
@@ -10,179 +50,440 @@ const description = "Explore our products, services and practical solutions.";
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#10243a" />
   <title>{pageTitle} | {businessName}</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: Arial, sans-serif;
-      color: #172033;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263548;
       line-height: 1.7;
       background: #fff;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
     header {
-      padding: 22px 8%;
+      padding: 20px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #e6ebf0;
     }
 
-    .logo { font-size: 22px; font-weight: bold; }
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #10243a;
+    }
+
+    .logo span {
+      color: #168568;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
 
     nav a {
-      margin-left: 20px;
-      color: #172033;
-      text-decoration: none;
-      font-size: 14px;
+      color: #445267;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #168568;
     }
 
     .hero {
-      padding: 85px 8%;
-      background: #101d36;
+      background: #10243a;
+      padding: 95px 7%;
       color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: auto;
       text-align: center;
     }
 
-    .hero h1 { font-size: 45px; margin-bottom: 15px; }
+    .eyebrow {
+      color: #6ed3b2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 55px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
 
     .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #d4dbea;
+      color: #c6d3df;
+      font-size: 16px;
     }
 
-    main { padding: 65px 8%; }
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 25px;
+    }
 
-    .section-title {
+    .intro {
+      max-width: 750px;
+      margin: 0 auto 55px;
       text-align: center;
-      font-size: 30px;
+    }
+
+    .label {
+      color: #168568;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+      color: #10243a;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .intro p,
+    .section-heading p {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .resource-card {
+      border: 1px solid #e6ebf0;
+      border-radius: 7px;
+      padding: 30px;
+      transition: 0.2s ease;
+    }
+
+    .resource-card:hover {
+      border-color: #168568;
+      transform: translateY(-4px);
+    }
+
+    .resource-number {
+      display: block;
+      color: #168568;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .resource-category {
+      color: #168568;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .resource-card h3 {
+      color: #10243a;
+      font-size: 19px;
+      margin: 12px 0;
+      line-height: 1.4;
+    }
+
+    .resource-card p {
+      color: #718096;
+      font-size: 13px;
+    }
+
+    .resource-link {
+      display: inline-block;
+      color: #168568;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 20px;
+    }
+
+    .benefits {
+      background: #f5f8fa;
+      padding: 60px 40px;
+      margin-top: 80px;
+      border-radius: 8px;
+    }
+
+    .section-heading {
+      max-width: 650px;
       margin-bottom: 35px;
     }
 
-    .grid {
+    .benefit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-bottom: 70px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
     }
 
-    .card {
-      padding: 30px;
-      border: 1px solid #e8eaf0;
-      border-radius: 9px;
+    .benefit h3 {
+      color: #10243a;
+      font-size: 16px;
+      margin-bottom: 10px;
     }
 
-    .card h3 { margin-bottom: 12px; }
+    .benefit p {
+      color: #718096;
+      font-size: 13px;
+    }
 
-    .card p { color: #536078; }
+    .disclaimer {
+      margin-top: 50px;
+      background: #f0f7f4;
+      border-left: 4px solid #168568;
+      padding: 22px;
+      color: #536b60;
+      font-size: 12px;
+    }
 
     .cta {
+      background: #168568;
+      color: white;
       text-align: center;
-      background: #f5f7fa;
-      padding: 45px 20px;
-      border-radius: 9px;
+      padding: 65px 25px;
+      border-radius: 7px;
+      margin-top: 65px;
+    }
+
+    .cta h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #e0f3ec;
+      font-size: 14px;
+      margin-bottom: 25px;
     }
 
     .cta a {
       display: inline-block;
-      margin-top: 20px;
+      background: white;
+      color: #168568;
       padding: 13px 25px;
-      background: #101d36;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     footer {
-      background: #101d36;
+      background: #0b1929;
       color: white;
+      padding: 35px 7%;
       text-align: center;
-      padding: 30px;
     }
 
-    footer a { color: white; }
+    footer p {
+      color: #aebdca;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: #56c49f;
+      margin: 10px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     @media (max-width: 600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; }
-      .hero h1 { font-size: 35px; }
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 60px 18px;
+      }
+
+      .benefits {
+        padding: 35px 22px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <header>
-    <div class="logo">{businessName}</div>
+    <a href="/" class="logo">{businessName}<span>.</span></a>
+
     <nav>
       <a href="/">Home</a>
       <a href="/about">About</a>
-      <a href="/products">Products</a>
-      <a href="/blog">Blog</a>
+      <a href="/blog">Articles</a>
+      <a href="/products">Resources</a>
       <a href="/contact">Contact</a>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>Our Products & Services</h1>
-    <p>Discover useful products, professional services and practical solutions created to help you achieve more.</p>
+    <div class="hero-content">
+      <div class="eyebrow">KNOWLEDGE • EDUCATION • FINANCIAL AWARENESS</div>
+
+      <h1>Financial Resources for Better-Informed Decisions.</h1>
+
+      <p>
+        Explore practical financial guides, educational resources
+        and useful information covering the financial environment
+        in {countryName}.
+      </p>
+    </div>
   </section>
 
   <main>
-    <section>
-      <h2 class="section-title">Our Products</h2>
 
-      <div class="grid">
-        <article class="card">
-          <h3>Digital Products</h3>
-          <p>Discover digital resources, guides, tools and educational materials.</p>
-        </article>
+    <section class="intro">
+      <div class="label">OUR RESOURCE CENTRE</div>
 
-        <article class="card">
-          <h3>Physical Products</h3>
-          <p>Explore useful physical products designed around everyday needs.</p>
-        </article>
+      <h2>Explore Our Financial Knowledge Resources</h2>
 
-        <article class="card">
-          <h3>Special Offers</h3>
-          <p>Find selected offers, packages and solutions worth exploring.</p>
-        </article>
-      </div>
+      <p>
+        We organise important financial subjects into accessible
+        resources to help readers understand financial products,
+        services and opportunities.
+      </p>
     </section>
 
-    <section>
-      <h2 class="section-title">Our Services</h2>
+    <section class="resource-grid">
 
-      <div class="grid">
-        <article class="card">
-          <h3>Consultation</h3>
-          <p>Get guidance and practical insights to support better decisions.</p>
-        </article>
+      {resources.map((resource) => (
+        <article class="resource-card">
+          <span class="resource-number">{resource.number}</span>
 
-        <article class="card">
-          <h3>Professional Solutions</h3>
-          <p>Access services designed to address specific needs and challenges.</p>
-        </article>
+          <span class="resource-category">{resource.category}</span>
 
-        <article class="card">
-          <h3>Support & Resources</h3>
-          <p>Find helpful information and resources to support your progress.</p>
+          <h3>{resource.title}</h3>
+
+          <p>{resource.text}</p>
+
+          <a href="/blog" class="resource-link">
+            EXPLORE ARTICLES →
+          </a>
         </article>
-      </div>
+      ))}
+
     </section>
+
+    <section class="benefits">
+
+      <div class="section-heading">
+        <div class="label">WHY OUR RESOURCES MATTER</div>
+        <h2>Information Designed Around Understanding.</h2>
+        <p>
+          Our approach focuses on making financial knowledge
+          accessible, relevant and useful.
+        </p>
+      </div>
+
+      <div class="benefit-grid">
+
+        <div class="benefit">
+          <h3>Clear Explanations</h3>
+          <p>
+            Financial topics presented in accessible language
+            without unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="benefit">
+          <h3>Relevant Information</h3>
+          <p>
+            Financial subjects considered within the context
+            of our target country's economy.
+          </p>
+        </div>
+
+        <div class="benefit">
+          <h3>Continuous Learning</h3>
+          <p>
+            Educational resources that encourage greater
+            financial awareness and understanding.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="disclaimer">
+      <strong>Important:</strong>
+      Our resources are provided for general educational
+      and informational purposes. They are not individualized
+      financial, investment, legal or tax advice.
+    </div>
 
     <section class="cta">
-      <h2>Interested in What We Offer?</h2>
-      <p>Get in touch to learn more about our products and services.</p>
-      <a href="/contact">Contact Us</a>
+      <h2>Knowledge Is a Valuable Financial Resource.</h2>
+
+      <p>
+        Continue exploring financial topics through our
+        articles and educational guides.
+      </p>
+
+      <a href="/blog">Explore Financial Articles</a>
     </section>
+
   </main>
 
   <footer>
-    <p>&copy; {new Date().getFullYear()} {businessName}. All rights reserved.</p>
-    <p><a href="/privacy">Privacy Policy</a></p>
+    <p>
+      &copy; {new Date().getFullYear()} {businessName}.
+      All rights reserved.
+    </p>
+
+    <a href="/">Home</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/contact">Contact</a>
   </footer>
+
 </body>
 </html>
