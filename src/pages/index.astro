@@ -1,7 +1,22 @@
 ---
-const businessName = "Your Business Name";
-const tagline = "Ideas, Products and Solutions for a Better Future";
-const description = "Discover practical solutions, valuable resources and innovative products designed to help you move forward.";
+const businessName = "Your Finance Brand";
+const countryName = "Your Country";
+const description = `Independent financial insights, practical money guides and market knowledge for readers in ${countryName}.`;
+
+const categories = [
+  { number: "01", title: "Personal Finance", text: "Practical guidance on budgeting, saving, spending and managing money." },
+  { number: "02", title: "Banking", text: "Understand banking services, accounts, transfers and financial products." },
+  { number: "03", title: "Investing", text: "Explore investment concepts, opportunities, risks and long-term strategies." },
+  { number: "04", title: "Business & Economy", text: "Follow business developments, economic trends and financial insights." },
+  { number: "05", title: "Loans & Credit", text: "Learn about borrowing, credit management and responsible lending." },
+  { number: "06", title: "Insurance", text: "Understand insurance options, protection and financial security." }
+];
+
+const articles = [
+  { category: "PERSONAL FINANCE", title: "Building Better Money Habits for Long-Term Financial Stability", text: "A practical introduction to managing income, expenses and personal financial priorities." },
+  { category: "BANKING", title: "Understanding Banking Services and Choosing the Right Account", text: "Learn the essential features to consider when comparing everyday banking options." },
+  { category: "INVESTING", title: "Investment Fundamentals Every Beginner Should Understand", text: "Explore the relationship between risk, returns, diversification and investment goals." }
+];
 ---
 
 <!DOCTYPE html>
@@ -10,161 +25,704 @@ const description = "Discover practical solutions, valuable resources and innova
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <title>{businessName} | Official Website</title>
+  <meta name="theme-color" content="#10243a" />
+  <title>{businessName} | Financial Knowledge & Insights</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #10243a;
+      --navy-light: #193650;
+      --green: #168568;
+      --text: #263548;
+      --muted: #718096;
+      --border: #e6ebf0;
+      --light: #f5f8fa;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: Arial, sans-serif;
-      color: #172033;
-      background: #fff;
-      line-height: 1.6;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #dce7ef;
+      padding: 9px 7%;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
     }
 
     header {
-      padding: 22px 8%;
+      padding: 20px 7%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eee;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: white;
     }
 
-    .logo { font-size: 22px; font-weight: bold; }
+    .logo {
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
     nav a {
-      margin-left: 22px;
-      color: #172033;
-      text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #445267;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .nav-button {
+      background: var(--green);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 4px;
     }
 
     .hero {
-      padding: 110px 8%;
-      background: #101d36;
+      background: var(--navy);
       color: white;
-      text-align: center;
+      padding: 100px 7% 95px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: #6ed3b2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 6vw, 64px);
-      line-height: 1.15;
-      max-width: 850px;
-      margin: 0 auto 25px;
+      font-size: clamp(38px, 6vw, 67px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      max-width: 820px;
+      margin-bottom: 24px;
     }
 
     .hero p {
+      color: #c6d3df;
+      font-size: 17px;
       max-width: 650px;
-      margin: auto;
-      color: #d4dbea;
-      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 34px;
+      flex-wrap: wrap;
     }
 
     .button {
       display: inline-block;
-      margin-top: 30px;
-      padding: 14px 28px;
-      background: #fff;
-      color: #101d36;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
+      padding: 14px 23px;
+      background: var(--green);
+      color: white;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
     }
 
-    section { padding: 75px 8%; }
-
-    .section-title {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 35px;
+    .button-outline {
+      border: 1px solid #8193a5;
+      color: white;
+      background: transparent;
     }
 
-    .grid {
+    .hero-decoration {
+      position: absolute;
+      right: 5%;
+      bottom: -130px;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 50%;
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 50%;
+    }
+
+    .hero-decoration::before {
+      inset: 35px;
+    }
+
+    .hero-decoration::after {
+      inset: 75px;
+    }
+
+    .trust-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      padding: 28px 7%;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      gap: 20px;
+    }
+
+    .trust-strip strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .trust-strip span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 85px 7%;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .category-card {
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 7px;
+      transition: 0.2s ease;
+    }
+
+    .category-card:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .category-number {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .category-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .articles-section {
+      background: var(--light);
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
-    .card {
-      padding: 30px;
-      border: 1px solid #e8eaf0;
-      border-radius: 9px;
+    .article-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
     }
 
-    .card h3 { margin-bottom: 12px; }
+    .article-visual {
+      height: 155px;
+      background: linear-gradient(135deg, #173b52, #168568);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 35px;
+      font-weight: 800;
+    }
 
-    .about {
-      background: #f5f7fa;
+    .article-content {
+      padding: 25px;
+    }
+
+    .article-category {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .article-content h3 {
+      color: var(--navy);
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 12px 0;
+    }
+
+    .article-content p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .read-more {
+      display: inline-block;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 18px;
+    }
+
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-panel {
+      background: var(--navy);
+      color: white;
+      padding: 45px;
+      border-radius: 7px;
+    }
+
+    .about-panel h3 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .about-panel p {
+      color: #c6d3df;
+      font-size: 14px;
+    }
+
+    .about-copy h2 {
+      color: var(--navy);
+      font-size: 35px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .disclaimer {
+      background: #f0f7f4;
+      border-left: 4px solid var(--green);
+      padding: 25px 7%;
+      color: #536b60;
+      font-size: 12px;
+    }
+
+    .cta {
+      background: var(--green);
+      color: white;
       text-align: center;
+      padding: 65px 7%;
     }
 
-    .about p {
-      max-width: 700px;
-      margin: auto;
+    .cta h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #e0f3ec;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .cta .button {
+      background: white;
+      color: var(--green);
     }
 
     footer {
-      background: #101d36;
+      background: #0b1929;
       color: white;
-      text-align: center;
-      padding: 30px 8%;
+      padding: 55px 7% 25px;
     }
 
-    footer a { color: white; margin: 0 10px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 45px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand span {
+      color: #56c49f;
+    }
+
+    footer p {
+      color: #aebdca;
+      font-size: 13px;
+      max-width: 400px;
+    }
+
+    footer h4 {
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 9px;
+      font-size: 12px;
+      color: #aebdca;
+    }
+
+    footer a:hover {
+      color: #56c49f;
+    }
+
+    .copyright {
+      border-top: 1px solid #26384a;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      color: #8293a3;
+    }
+
+    @media (max-width: 850px) {
+      .category-grid,
+      .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
 
     @media (max-width: 600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; }
-      .hero { padding: 80px 7%; }
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 5%;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+
+      .category-grid,
+      .article-grid,
+      .trust-strip,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-strip {
+        gap: 18px;
+      }
+
+      .about-panel {
+        padding: 30px;
+      }
+
+      .footer-grid {
+        gap: 28px;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <div class="topbar">
+    <span>Financial Knowledge. Practical Insights.</span>
+    <span>{countryName}</span>
+  </div>
+
   <header>
-    <div class="logo">{businessName}</div>
-    <nav>      
+    <a href="/" class="logo">{businessName}<span>.</span></a>
+
+    <nav>
       <a href="/">Home</a>
       <a href="/about">About</a>
-      <a href="/products">Products</a>
-      <a href="/blog">Blog</a>
-      <a href="/contact">Contact</a>
+      <a href="/blog">Articles</a>
+      <a href="/products">Resources</a>
+      <a href="/contact" class="nav-button">Contact Us</a>
     </nav>
   </header>
 
   <main>
+
     <section class="hero">
-      <h1>{tagline}</h1>
-      <p>{description}</p>
-      <a class="button" href="#services">Explore Our Offerings</a>
+      <div class="hero-content">
+        <div class="eyebrow">FINANCIAL KNOWLEDGE FOR EVERYDAY DECISIONS</div>
+
+        <h1>Understand Money. Make Better Financial Decisions.</h1>
+
+        <p>
+          Explore financial information, practical money guides and
+          valuable insights designed to help you understand the financial
+          world in {countryName}.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/blog" class="button">Explore Financial Insights</a>
+          <a href="/about" class="button button-outline">Discover Our Mission</a>
+        </div>
+      </div>
+
+      <div class="hero-decoration"></div>
     </section>
 
-    <section id="services">
-      <h2 class="section-title">What We Offer</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Our Products</h3>
-          <p>Explore our products and practical solutions.</p>
-        </article>
-        <article class="card">
-          <h3>Our Services</h3>
-          <p>Discover services designed around your needs.</p>
-        </article>
-        <article class="card">
-          <h3>Resources</h3>
-          <p>Access useful information, insights and resources.</p>
-        </article>
+    <div class="trust-strip">
+      <div>
+        <strong>Practical Knowledge</strong>
+        <span>Information you can understand</span>
+      </div>
+      <div>
+        <strong>Financial Education</strong>
+        <span>Clear explanations and useful guides</span>
+      </div>
+      <div>
+        <strong>Local Perspective</strong>
+        <span>Content focused on {countryName}</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-heading">
+        <div class="section-label">EXPLORE OUR COVERAGE</div>
+        <h2>Financial Topics That Matter</h2>
+        <p>
+          Explore essential financial subjects through accessible
+          explanations, educational resources and practical guides.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        {categories.map((category) => (
+          <article class="category-card">
+            <span class="category-number">{category.number}</span>
+            <h3>{category.title}</h3>
+            <p>{category.text}</p>
+          </article>
+        ))}
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2 class="section-title">About Us</h2>
-      <p>We are committed to delivering useful products, meaningful solutions and valuable experiences.</p>
+    <section class="articles-section">
+      <div class="section-heading">
+        <div class="section-label">THE KNOWLEDGE CENTRE</div>
+        <h2>Explore Financial Insights</h2>
+        <p>
+          Discover educational articles and practical resources covering
+          important areas of personal and business finance.
+        </p>
+      </div>
+
+      <div class="article-grid">
+        {articles.map((article, index) => (
+          <article class="article-card">
+            <div class="article-visual">
+              0{index + 1}
+            </div>
+
+            <div class="article-content">
+              <span class="article-category">{article.category}</span>
+              <h3>{article.title}</h3>
+              <p>{article.text}</p>
+              <a href="/blog" class="read-more">EXPLORE ARTICLES →</a>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
+
+    <section class="about-section">
+      <div class="about-copy">
+        <div class="section-label">ABOUT OUR PUBLICATION</div>
+        <h2>Making Financial Knowledge More Accessible.</h2>
+
+        <p>
+          {businessName} is a financial information and educational
+          publication focused on making important financial topics
+          easier to understand.
+        </p>
+
+        <p>
+          Our coverage explores personal finance, banking, investment
+          concepts, business developments and other financial subjects
+          relevant to readers in {countryName}.
+        </p>
+
+        <a href="/about" class="button">Learn More About Us</a>
+      </div>
+
+      <div class="about-panel">
+        <h3>Knowledge Creates Better Financial Awareness.</h3>
+        <p>
+          Our aim is to provide clear, accessible information that helps
+          readers become more informed about financial products,
+          services and decisions.
+        </p>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Important information:</strong>
+      Content published on this website is for general educational
+      and informational purposes. It should not be treated as
+      individualized financial, investment, legal or tax advice.
+    </div>
+
+    <section class="cta">
+      <h2>Stay Informed. Keep Learning.</h2>
+      <p>Explore our financial articles, guides and educational resources.</p>
+      <a href="/blog" class="button">Visit Our Blog</a>
+    </section>
+
   </main>
 
-  <footer id="contact">
-    <p>&copy; {new Date().getFullYear()} {businessName}. All rights reserved.</p>
-    <p>Contact: your@email.com</p>
+  <footer>
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">{businessName}<span>.</span></div>
+        <p>
+          Financial information, educational resources and practical
+          insights for readers in {countryName}.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/blog">Financial Articles</a></li>
+          <li><a href="/products">Resources</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/contact">Get in Touch</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; {new Date().getFullYear()} {businessName}. All rights reserved.
+    </div>
   </footer>
+
 </body>
 </html>
