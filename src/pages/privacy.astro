@@ -1,7 +1,10 @@
 ---
-const businessName = "Your Business Name";
+const businessName = "Your Finance Brand";
+const countryName = "Your Country";
+const contactEmail = "your@email.com";
 const pageTitle = "Privacy Policy";
 const lastUpdated = "December 2026";
+const description = `Read the privacy policy of ${businessName} and learn how personal information is handled.`;
 ---
 
 <!DOCTYPE html>
@@ -9,74 +12,191 @@ const lastUpdated = "December 2026";
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Read our privacy policy and learn how we handle personal information." />
+  <meta name="description" content={description} />
   <title>{pageTitle} | {businessName}</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: Arial, sans-serif;
-      color: #172033;
+      color: #172b40;
       line-height: 1.8;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
     }
 
     header {
-      padding: 22px 8%;
+      padding: 20px 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #e8edf1;
     }
 
-    .logo { font-size: 22px; font-weight: bold; }
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #10243a;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
 
     nav a {
-      margin-left: 20px;
-      color: #172033;
-      text-decoration: none;
+      color: #34465a;
       font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #168568;
     }
 
     .hero {
       padding: 70px 8%;
-      background: #101d36;
+      background: #10243a;
       color: white;
       text-align: center;
     }
 
-    .hero h1 { font-size: 42px; }
+    .eyebrow {
+      color: #65d2ad;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #d1dce6;
+    }
 
     main {
-      max-width: 900px;
+      max-width: 1000px;
       margin: auto;
-      padding: 55px 25px;
+      padding: 55px 7%;
     }
 
-    main section { margin-bottom: 35px; }
+    .updated {
+      padding: 15px 20px;
+      background: #f0f6f3;
+      border-left: 4px solid #168568;
+      margin-bottom: 35px;
+      font-size: 14px;
+    }
 
-    h2 { font-size: 23px; margin-bottom: 10px; }
+    .policy-section {
+      margin-bottom: 30px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #e9edf1;
+    }
 
-    p { margin-bottom: 12px; }
+    .policy-section h2 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: #10243a;
+    }
+
+    .policy-section p {
+      color: #536579;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .policy-section ul {
+      padding-left: 22px;
+      color: #536579;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .policy-section li {
+      margin-bottom: 7px;
+    }
+
+    .policy-section a {
+      color: #168568;
+      font-weight: bold;
+    }
+
+    .contact-box {
+      margin-top: 35px;
+      padding: 30px;
+      background: #f3f7f6;
+      border-radius: 10px;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: #536579;
+      font-size: 14px;
+    }
+
+    .contact-box a {
+      color: #168568;
+      font-weight: bold;
+    }
 
     footer {
-      background: #101d36;
+      background: #0c1c2d;
       color: white;
       text-align: center;
-      padding: 30px;
+      padding: 30px 15px;
+    }
+
+    footer p {
+      color: #d1dce6;
+      font-size: 13px;
+      margin-bottom: 8px;
     }
 
     footer a {
-      color: #d4dbea;
-      text-decoration: none;
-      margin-top: 10px;
-      display: inline-block;
+      color: #65d2ad;
+      margin: 0 9px;
+      font-size: 13px;
     }
 
     @media (max-width: 600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; }
-      .hero h1 { font-size: 34px; }
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      main {
+        padding: 40px 6%;
+      }
     }
   </style>
 </head>
@@ -84,78 +204,188 @@ const lastUpdated = "December 2026";
 <body>
   <header>
     <div class="logo">{businessName}</div>
+
     <nav>
       <a href="/">Home</a>
       <a href="/about">About</a>
-      <a href="/products">Products</a>
+      <a href="/products">Resources</a>
       <a href="/blog">Blog</a>
       <a href="/contact">Contact</a>
     </nav>
   </header>
 
   <section class="hero">
+    <div class="eyebrow">YOUR PRIVACY MATTERS</div>
     <h1>Privacy Policy</h1>
-    <p>How we handle and protect your information.</p>
+    <p>How we collect, use, protect and manage personal information.</p>
   </section>
 
   <main>
-    <p><strong>Last Updated:</strong> {lastUpdated}</p>
+    <div class="updated">
+      <strong>Last Updated:</strong> {lastUpdated}
+    </div>
 
-    <section>
+    <section class="policy-section">
       <h2>1. Introduction</h2>
-      <p>Welcome to {businessName}. We respect your privacy and are committed to handling personal information responsibly when you use our website.</p>
+      <p>
+        Welcome to {businessName}. This Privacy Policy explains how
+        we handle personal information when you visit or interact
+        with our website.
+      </p>
+      <p>
+        We aim to respect your privacy and handle information
+        responsibly in accordance with applicable data protection
+        requirements in {countryName} and other relevant jurisdictions.
+      </p>
     </section>
 
-    <section>
+    <section class="policy-section">
       <h2>2. Information We May Collect</h2>
-      <p>Depending on how you interact with our website, we may collect information such as your name, email address, contact details and information you voluntarily provide.</p>
+      <p>
+        Depending on how you use our website, we may collect
+        information such as:
+      </p>
+      <ul>
+        <li>Name and email address voluntarily submitted through enquiries.</li>
+        <li>Messages, feedback and other information you provide.</li>
+        <li>Basic technical information such as browser type and device information.</li>
+        <li>Website usage information collected through analytics tools, where enabled.</li>
+      </ul>
     </section>
 
-    <section>
+    <section class="policy-section">
       <h2>3. How We Use Information</h2>
-      <p>Information may be used to respond to enquiries, provide requested services, improve our website, communicate updates and maintain website security.</p>
+      <p>Information may be used to:</p>
+      <ul>
+        <li>Respond to questions and enquiries.</li>
+        <li>Improve website content and performance.</li>
+        <li>Maintain website security and prevent misuse.</li>
+        <li>Communicate information you have requested.</li>
+        <li>Meet applicable legal and regulatory obligations.</li>
+      </ul>
     </section>
 
-    <section>
-      <h2>4. Cookies and Website Analytics</h2>
-      <p>Our website or its service providers may use cookies and similar technologies to understand website usage, improve performance and enhance user experience. Any use of these technologies should be disclosed and configured according to applicable requirements.</p>
+    <section class="policy-section">
+      <h2>4. Cookies and Similar Technologies</h2>
+      <p>
+        Our website or its service providers may use cookies and
+        similar technologies to support website functionality,
+        understand visitor activity and improve user experience.
+      </p>
+      <p>
+        Where required by applicable law, we will provide appropriate
+        information and obtain consent before using non-essential cookies.
+      </p>
     </section>
 
-    <section>
+    <section class="policy-section">
       <h2>5. Sharing of Information</h2>
-      <p>We do not sell personal information. Information may be shared with service providers where necessary to operate our website or provide services, or where required by law.</p>
+      <p>
+        We do not sell personal information. Information may be
+        shared with trusted service providers where necessary to
+        operate our website, provide requested services or maintain
+        website security.
+      </p>
+      <p>
+        Information may also be disclosed where required by law
+        or necessary to protect our legal rights.
+      </p>
     </section>
 
-    <section>
-      <h2>6. Data Security</h2>
-      <p>We take reasonable measures to protect information against unauthorized access, alteration, disclosure or destruction.</p>
+    <section class="policy-section">
+      <h2>6. Third-Party Services and Links</h2>
+      <p>
+        Our website may use third-party hosting, analytics or other
+        website services. These providers may process certain
+        technical information as necessary to deliver their services.
+      </p>
+      <p>
+        We may also link to external websites. Their privacy policies
+        and practices are separate from ours, and we encourage
+        visitors to review them.
+      </p>
     </section>
 
-    <section>
-      <h2>7. Your Privacy Rights</h2>
-      <p>Depending on applicable laws, you may have rights to access, correct, delete or restrict the processing of your personal information.</p>
+    <section class="policy-section">
+      <h2>7. Data Security</h2>
+      <p>
+        We take reasonable technical and organisational measures
+        to protect personal information against unauthorised access,
+        alteration, disclosure or destruction.
+      </p>
+      <p>
+        However, no internet transmission or electronic storage
+        system can be guaranteed to be completely secure.
+      </p>
     </section>
 
-    <section>
-      <h2>8. Third-Party Websites</h2>
-      <p>Our website may contain links to external websites. We are not responsible for the privacy practices of those websites.</p>
+    <section class="policy-section">
+      <h2>8. Data Retention</h2>
+      <p>
+        We retain personal information only for as long as reasonably
+        necessary to fulfil the purposes described in this policy,
+        meet legal obligations or resolve disputes.
+      </p>
     </section>
 
-    <section>
-      <h2>9. Changes to This Policy</h2>
-      <p>We may update this policy when our practices or legal requirements change. Updated versions will be published on this page.</p>
+    <section class="policy-section">
+      <h2>9. Your Privacy Rights</h2>
+      <p>
+        Depending on the laws applicable to you, you may have the
+        right to:
+      </p>
+      <ul>
+        <li>Request access to personal information we hold about you.</li>
+        <li>Request correction of inaccurate information.</li>
+        <li>Request deletion of certain personal information.</li>
+        <li>Object to or restrict certain processing activities.</li>
+        <li>Withdraw consent where processing is based on consent.</li>
+      </ul>
+      <p>
+        Requests can be submitted using the contact details below.
+      </p>
     </section>
 
-    <section>
-      <h2>10. Contact Us</h2>
-      <p>For privacy-related questions or requests, contact us at:</p>
-      <p><strong>Email:</strong> your@email.com</p>
+    <section class="policy-section">
+      <h2>10. Children's Privacy</h2>
+      <p>
+        Our website is not intentionally designed to collect
+        personal information from children without appropriate
+        authorisation. If we become aware that such information
+        has been collected improperly, we will take reasonable
+        steps to address it.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h2>11. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy when our practices,
+        services or legal requirements change. Revised versions
+        will be published on this page with an updated date.
+      </p>
+    </section>
+
+    <section class="contact-box">
+      <h2>12. Contact Us About Privacy</h2>
+      <p>
+        For questions, concerns or requests relating to this
+        Privacy Policy, contact us at:
+      </p>
+      <p>
+        <strong>Email:</strong>
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      </p>
     </section>
   </main>
 
   <footer>
     <p>&copy; {new Date().getFullYear()} {businessName}. All rights reserved.</p>
-    <a href="/privacy">Privacy Policy</a>
+    <p>
+      <a href="/">Home</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+    </p>
   </footer>
 </body>
 </html>
