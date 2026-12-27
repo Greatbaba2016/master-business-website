@@ -1,7 +1,8 @@
 ---
-const businessName = "Your Business Name";
+const businessName = "Your Finance Brand";
+const countryName = "Your Country";
 const pageTitle = "About Us";
-const description = "Learn about our mission, vision and commitment to delivering valuable products and solutions.";
+const description = `Learn about ${businessName}, our mission and our commitment to financial education and accessible financial information in ${countryName}.`;
 ---
 
 <!DOCTYPE html>
@@ -10,122 +11,425 @@ const description = "Learn about our mission, vision and commitment to deliverin
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#10243a" />
   <title>{pageTitle} | {businessName}</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: Arial, sans-serif;
-      color: #172033;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263548;
       line-height: 1.7;
+      background: #fff;
     }
 
     header {
-      padding: 22px 8%;
+      padding: 20px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #e6ebf0;
     }
 
-    .logo { font-size: 22px; font-weight: bold; }
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #10243a;
+    }
+
+    .logo span {
+      color: #168568;
+    }
+
+    nav {
+      display: flex;
+      gap: 23px;
+      align-items: center;
+    }
 
     nav a {
-      margin-left: 20px;
-      color: #172033;
+      color: #445267;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #168568;
     }
 
     .hero {
-      padding: 85px 8%;
-      background: #101d36;
+      background: #10243a;
       color: white;
+      padding: 100px 7%;
       text-align: center;
     }
 
-    .hero h1 { font-size: 48px; margin-bottom: 15px; }
+    .eyebrow {
+      color: #6ed3b2;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
 
     .hero p {
-      max-width: 650px;
+      max-width: 680px;
       margin: auto;
-      color: #d4dbea;
+      color: #c6d3df;
+      font-size: 16px;
     }
 
     main {
-      max-width: 950px;
+      max-width: 1100px;
       margin: auto;
-      padding: 65px 25px;
+      padding: 80px 25px;
     }
 
-    section { margin-bottom: 50px; }
+    .intro {
+      max-width: 800px;
+      margin: 0 auto 75px;
+      text-align: center;
+    }
 
-    h2 { margin-bottom: 15px; font-size: 28px; }
+    .label {
+      color: #168568;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    h2 {
+      color: #10243a;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .intro p,
+    .content-section p {
+      color: #718096;
+      font-size: 15px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 75px;
+    }
+
+    .content-card {
+      padding: 35px;
+      border: 1px solid #e6ebf0;
+      border-radius: 7px;
+    }
+
+    .content-card h3 {
+      color: #10243a;
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .content-card p {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .focus-section {
+      background: #f5f8fa;
+      padding: 55px;
+      border-radius: 8px;
+      margin-bottom: 75px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .focus-item h3 {
+      color: #10243a;
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .focus-item p {
+      color: #718096;
+      font-size: 13px;
+    }
+
+    .values {
+      text-align: center;
+      margin-bottom: 65px;
+    }
+
+    .values-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .value {
+      padding: 12px 20px;
+      background: #f0f7f4;
+      color: #168568;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cta {
+      background: #168568;
+      padding: 55px 25px;
+      text-align: center;
+      color: white;
+      border-radius: 7px;
+    }
+
+    .cta h2 {
+      color: white;
+    }
+
+    .cta p {
+      color: #e0f3ec;
+      margin-bottom: 23px;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: white;
+      color: #168568;
+      padding: 13px 24px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
     footer {
-      background: #101d36;
+      background: #0b1929;
       color: white;
       text-align: center;
-      padding: 30px;
+      padding: 32px 7%;
+    }
+
+    footer p {
+      color: #aebdca;
+      font-size: 12px;
     }
 
     footer a {
-      color: #d4dbea;
+      color: #56c49f;
       text-decoration: none;
-      margin-top: 10px;
-      display: inline-block;
+      margin: 10px;
+      font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; }
-      .hero h1 { font-size: 36px; }
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .content-grid,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .focus-section {
+        padding: 30px 22px;
+      }
+
+      main {
+        padding: 60px 20px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <header>
-    <div class="logo">{businessName}</div>
+    <a href="/" class="logo">{businessName}<span>.</span></a>
+
     <nav>
       <a href="/">Home</a>
       <a href="/about">About</a>
-      <a href="/products">Products</a>
-      <a href="/blog">Blog</a>
+      <a href="/blog">Articles</a>
+      <a href="/products">Resources</a>
       <a href="/contact">Contact</a>
     </nav>
   </header>
 
-  <div class="hero">
-    <h1>About Us</h1>
-    <p>Discover who we are, what we believe and why we do what we do.</p>
-  </div>
+  <section class="hero">
+    <div class="eyebrow">OUR IDENTITY AND PURPOSE</div>
+    <h1>About Our Publication</h1>
+    <p>
+      Making financial information more accessible through
+      research, education and practical insights for readers
+      in {countryName}.
+    </p>
+  </section>
 
   <main>
-    <section>
-      <h2>Who We Are</h2>
-      <p>We are a business committed to creating useful products, delivering meaningful services and providing practical solutions that make a difference.</p>
+
+    <section class="intro">
+      <div class="label">WHO WE ARE</div>
+      <h2>Independent Thinking. Informed Financial Decisions.</h2>
+      <p>
+        {businessName} is a financial information and educational
+        publication dedicated to exploring the financial subjects
+        that influence individuals, businesses and economies.
+        We aim to make complex financial topics easier to understand
+        through accessible explanations and useful resources.
+      </p>
     </section>
 
-    <section>
-      <h2>Our Mission</h2>
-      <p>Our mission is to provide valuable solutions, useful resources and reliable experiences that help individuals and businesses move forward.</p>
+    <section class="content-grid">
+
+      <article class="content-card">
+        <div class="label">OUR MISSION</div>
+        <h3>Making Financial Knowledge Accessible</h3>
+        <p>
+          Our mission is to provide informative, understandable
+          and relevant financial content that helps readers
+          develop greater awareness of money, banking,
+          investments and business finance.
+        </p>
+      </article>
+
+      <article class="content-card">
+        <div class="label">OUR VISION</div>
+        <h3>Building a More Financially Informed Society</h3>
+        <p>
+          We envision a future where individuals and businesses
+          can access useful financial knowledge and make
+          decisions with greater understanding and confidence.
+        </p>
+      </article>
+
+      <article class="content-card">
+        <div class="label">OUR APPROACH</div>
+        <h3>Clarity, Relevance and Practical Value</h3>
+        <p>
+          We focus on presenting financial subjects in a clear,
+          structured and accessible way, with attention to
+          issues relevant to our target audience.
+        </p>
+      </article>
+
+      <article class="content-card">
+        <div class="label">OUR COMMITMENT</div>
+        <h3>Responsible Financial Information</h3>
+        <p>
+          We value accuracy, transparency and responsible
+          communication. Our content is designed to educate
+          rather than promise financial results.
+        </p>
+      </article>
+
     </section>
 
-    <section>
-      <h2>Our Vision</h2>
-      <p>We envision a future where access to useful information, innovative products and practical solutions creates better opportunities for everyone.</p>
+    <section class="focus-section">
+      <div class="label">WHAT WE COVER</div>
+      <h2>Our Areas of Financial Coverage</h2>
+
+      <div class="focus-grid">
+
+        <div class="focus-item">
+          <h3>Personal Finance</h3>
+          <p>Money management, budgeting, saving and financial planning.</p>
+        </div>
+
+        <div class="focus-item">
+          <h3>Banking & Financial Services</h3>
+          <p>Banking products, payment systems and financial services.</p>
+        </div>
+
+        <div class="focus-item">
+          <h3>Investment Education</h3>
+          <p>Investment principles, financial markets and risk awareness.</p>
+        </div>
+
+        <div class="focus-item">
+          <h3>Business & Economy</h3>
+          <p>Business finance, economic developments and market knowledge.</p>
+        </div>
+
+        <div class="focus-item">
+          <h3>Loans & Credit</h3>
+          <p>Borrowing, lending, credit products and responsible finance.</p>
+        </div>
+
+        <div class="focus-item">
+          <h3>Insurance & Protection</h3>
+          <p>Insurance concepts, financial protection and risk management.</p>
+        </div>
+
+      </div>
     </section>
 
-    <section>
-      <h2>Our Values</h2>
-      <p>We believe in quality, integrity, innovation, customer satisfaction and continuous improvement.</p>
+    <section class="values">
+      <div class="label">OUR PRINCIPLES</div>
+      <h2>What Guides Our Work</h2>
+
+      <div class="values-list">
+        <span class="value">Integrity</span>
+        <span class="value">Accuracy</span>
+        <span class="value">Transparency</span>
+        <span class="value">Education</span>
+        <span class="value">Innovation</span>
+        <span class="value">Responsibility</span>
+      </div>
     </section>
+
+    <section class="cta">
+      <h2>Explore the World of Finance With Us.</h2>
+      <p>
+        Discover financial articles, educational resources
+        and practical information.
+      </p>
+      <a href="/blog">Explore Our Articles</a>
+    </section>
+
   </main>
 
   <footer>
-    <p>&copy; {new Date().getFullYear()} {businessName}. All rights reserved.</p>
+    <p>
+      &copy; {new Date().getFullYear()} {businessName}.
+      All rights reserved.
+    </p>
+    <a href="/">Home</a>
     <a href="/privacy">Privacy Policy</a>
+    <a href="/contact">Contact</a>
   </footer>
+
 </body>
 </html>
